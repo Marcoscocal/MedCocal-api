@@ -14,12 +14,12 @@ public class Servico {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 150)
+    @Column(length = 150)
     private String nomeServico;
 
-    @Column(nullable = false)
+    @Column
     private Double preco;
 
-    @Column(nullable = false)
+    @Column
     private Integer duracaoMinutos;
 }
