@@ -8,10 +8,10 @@ import java.time.LocalDate;
 @PrimaryKeyJoinColumn(name = "id")
 public class Paciente extends Usuario {
 
-    @Column(nullable = false, unique = true, length = 14)
+    @Column(length = 20)
     private String cpf;
 
-    @Column(nullable = false)
+    @Column
     private LocalDate dataNascimento;
 
     // --- Getters e Setters Manuais ---
