@@ -42,7 +42,7 @@ public class PacienteController {
 
     @GetMapping
     public ResponseEntity<List<PacienteRespostaDTO>> listar() {
-        return ResponseEntity.ok(pacienteService.listar());
+        return ResponseEntity.ok(pacienteService.listarTodos());
     }
 
     @GetMapping("/{id}")
@@ -58,7 +58,7 @@ public class PacienteController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
-        pacienteService.excluir(id);
+        pacienteService.remover(id);
         return ResponseEntity.noContent().build();
     }
 }
