@@ -1,3 +1,4 @@
+
 package br.com.medcocal.medcocal_api.controller;
 
 import java.net.URI;
@@ -20,6 +21,7 @@ import br.com.medcocal.medcocal_api.dto.PacienteAtualizaDTO;
 import br.com.medcocal.medcocal_api.dto.PacienteCadastroDTO;
 import br.com.medcocal.medcocal_api.dto.PacienteRespostaDTO;
 import br.com.medcocal.medcocal_api.service.PacienteService;
+
 import jakarta.validation.Valid;
 
 @RestController
@@ -30,35 +32,51 @@ public class PacienteController {
     @Autowired
     private PacienteService pacienteService;
 
+    // Cadastrar paciente
     @PostMapping
-    public ResponseEntity<PacienteRespostaDTO> cadastrar(@Valid @RequestBody PacienteCadastroDTO dto) {
+    public ResponseEntity<PacienteRespostaDTO> cadastrar(
+            @Valid @RequestBody PacienteCadastroDTO dto) {
+
         PacienteRespostaDTO novoPaciente = pacienteService.cadastrar(dto);
+
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(novoPaciente.id())
                 .toUri();
+
         return ResponseEntity.created(uri).body(novoPaciente);
     }
 
+    // Listar todos os pacientes
     @GetMapping
     public ResponseEntity<List<PacienteRespostaDTO>> listar() {
         return ResponseEntity.ok(pacienteService.listarTodos());
     }
 
+    // Buscar paciente por ID
     @GetMapping("/{id}")
-    public ResponseEntity<PacienteRespostaDTO> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<PacienteRespostaDTO> buscarPorId(
+            @PathVariable Long id) {
+
         return ResponseEntity.ok(pacienteService.buscarPorId(id));
     }
 
+    // Atualizar paciente
     @PutMapping("/{id}")
-    public ResponseEntity<PacienteRespostaDTO> atualizar(@PathVariable Long id,
-                                                         @Valid @RequestBody PacienteAtualizaDTO dto) {
+    public ResponseEntity<PacienteRespostaDTO> atualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody PacienteAtualizaDTO dto) {
+
         return ResponseEntity.ok(pacienteService.atualizar(id, dto));
     }
 
+    // Excluir paciente
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> excluir(@PathVariable Long id) {
+    public ResponseEntity<Void> excluir(
+            @PathVariable Long id) {
+
         pacienteService.remover(id);
+
         return ResponseEntity.noContent().build();
     }
 }
