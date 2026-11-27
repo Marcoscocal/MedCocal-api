@@ -11,9 +11,9 @@ import lombok.Setter;
 @Setter
 public class Medico extends Usuario {
 
-    @Column(nullable = false, unique = true, length = 20)
+    @Column(length = 20)
     private String crm;
 
-    @Column(nullable = false, length = 100)
+    @Column(length = 100)
     private String especialidade;
 }
