@@ -1,3 +1,4 @@
+
 package br.com.medcocal.medcocal_api.model;
 
 import jakarta.persistence.*;
@@ -35,4 +36,9 @@ public class Agendamento {
     @ManyToOne
     @JoinColumn(name = "servico_id")
     private Servico servico;
+
+    // Getter explícito para garantir o acesso ao ID
+    public Long getId() {
+        return id;
+    }
 }

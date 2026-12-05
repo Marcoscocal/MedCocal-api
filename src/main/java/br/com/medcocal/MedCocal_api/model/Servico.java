@@ -1,3 +1,4 @@
+
 package br.com.medcocal.medcocal_api.model;
 
 import jakarta.persistence.*;
@@ -22,4 +23,9 @@ public class Servico {
 
     @Column
     private Integer duracaoMinutos;
+
+    // Getter explícito para garantir o acesso ao ID
+    public Long getId() {
+        return id;
+    }
 }
